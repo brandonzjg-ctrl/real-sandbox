@@ -8,17 +8,17 @@ canvas{position:absolute;inset:0;display:block}
 #dock{position:fixed;right:12px;bottom:12px;display:flex;gap:8px;z-index:10}
 #dock button{pointer-events:auto;cursor:pointer;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:8px 14px;font-size:14px}
 #dock button:hover{background:rgba(255,255,255,.2)}
-#fsbtn{position:fixed;left:12px;top:12px;z-index:10}
+#fsbtn{position:fixed;right:12px;top:12px;z-index:10}
 #hud{position:fixed;left:12px;top:12px;background:rgba(0,0,0,.45);padding:10px 12px;border-radius:10px;font-size:15px;line-height:1.5;pointer-events:none;max-width:360px}
 #hud b{font-size:18px}
-#bars{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);display:flex;gap:12px;background:rgba(0,0,0,.45);padding:8px 12px;border-radius:10px;pointer-events:none;font-size:14px}
+#bars{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);display:flex;gap:12px;background:rgba(0,0,0,.45);padding:8px 12px;border-radius:10px;pointer-events:none;font-size:14px}
 .bar{width:150px;height:11px;background:#333;border-radius:5px;overflow:hidden}.bar>i{display:block;height:100%;background:#e33}.bar.o>i{background:#39c}
 #hot{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px}
 .slot{width:52px;height:52px;background:rgba(0,0,0,.5);border:2px solid #888;border-radius:8px;display:grid;place-items:center;font-size:26px}
 .slot.sel{border-color:#fff;background:rgba(255,255,255,.25)}
 #cross{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);font-size:24px;pointer-events:none;text-shadow:0 1px 3px #000}
 #msg{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:rgba(0,0,0,.55);padding:10px 16px;border-radius:10px;pointer-events:none;font-size:16px}
-body.nohud #dock,body.nohud #hud,body.nohud #bars,body.nohud #msg,body.nohud #fsbtn{display:none}
+body.nohud #hud,body.nohud #bars,body.nohud #msg,body.nohud #fsbtn{display:none}
 #winlink{position:fixed;left:12px;bottom:12px;z-index:10}
 #winlink a{background:rgba(0,0,0,.55);color:#fff;text-decoration:none;border-radius:10px;padding:6px 12px;font-size:13px;border:1px solid rgba(255,255,255,.3)}
 </style></head><body>
@@ -247,7 +247,7 @@ function physicsStep(){
 }
 let flowT=0;
 /* ---------- input ---------- */
-addEventListener('keydown',e=>{keys.add(e.code); if(e.code.startsWith('Digit')){const n=+e.code.slice(5); if(n>=1&&n<=9){sel=n-1;drawHot();}} if(e.code==='KeyF') msg('Selected: '+NAMES[HOT[sel]]);
+addEventListener('keydown',e=>{keys.add(e.code); if(e.code.startsWith('Digit')){const n=+e.code.slice(5); if(n>=1&&n<=9){sel=n-1;drawHot();}}
  if(e.code==='KeyT'&&!e.repeat){tool=(tool+1)%4; msg('🔧 Tool: '+TOOLS[tool]);} if(e.code==='KeyF'&&!e.repeat){toggleFS();} if(e.code==='KeyH'&&!e.repeat){toggleHUD();}});
 addEventListener('keyup',e=>keys.delete(e.code));
 renderer.domElement.addEventListener('pointerdown',e=>{ if(!started){started=true; renderer.domElement.requestPointerLock?.(); return;}
