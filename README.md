@@ -26,3 +26,11 @@ Play online: **https://is.gd/realsandbox** (mirror: https://brandonzjg-ctrl.gith
 `window.__real` exposes debug hooks (`step(n)` advances the simulation, `errs()` lists page errors).
 
 Built by Brandon (`brandonzjg-ctrl`). `index.html` here is the self-contained build of `~/real-sandbox/fullscreen.html` (with three.js inlined).
+
+## Entry gate
+
+The page opens with the same one-time entry gate as the hub (brandonzjg-ctrl.github.io): player
+name, birthdate, parent/guardian's Gmail when under 13, the Valley Policies tick, then a 6-digit
+seal code shown on the slip. The card lives in `localStorage` `sandbox-hub-card-v1`, shared with the
+hub and the other sandboxes on GitHub Pages, so entering on any one of them signs you in everywhere.
+`window.__gate.status()` → `'passed' | 'pending'`, `window.__gate.state()`, `window.__gatePass()`.
